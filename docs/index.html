@@ -28,6 +28,9 @@
   .hidden { display: none !important; }
   label.topic { display: flex; gap: 10px; align-items: center; padding: 8px 0; cursor: pointer; }
   label.topic .count { margin-left: auto; color: var(--muted); font-size: .9rem; }
+  .part { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+  .part > label.topic { font-weight: 600; }
+  .part > .part-topics { padding-left: 26px; }
   .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
   input[type=number] { width: 80px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px;
                        background: var(--bg); color: var(--text); font: inherit; }
@@ -59,6 +62,8 @@
            margin-top: 32px; color: var(--muted); font-size: .9rem; }
   footer svg { width: 16px; height: 16px; flex: none; }
   footer .heart { color: #e0245e; }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -109,6 +114,7 @@
         <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/>
       </g>
     </svg>
+    by <a href="https://dasor.eu.org/blogs" target="_blank" rel="noopener">Dasor</a>
   </footer>
 </main>
 
@@ -133,10 +139,12 @@ function renderMath(el) {
   }
 }
 
-// Link to a new claude.ai chat with a prefilled prompt explaining the mistake.
+// Link to a new claude.ai chat with a prefilled prompt explaining the question.
 function claudeUrl(q, picked) {
+  const ok = picked.length === q.answers.length && picked.every(p => q.answers.includes(p));
   const prompt = [
-    "Estoy repasando para un examen de Aprendizaje Estadístico y he fallado esta pregunta tipo test.",
+    "Estoy repasando para un examen de Aprendizaje Estadístico y " +
+      (ok ? "he acertado esta pregunta tipo test, pero quiero entenderla bien." : "he fallado esta pregunta tipo test."),
     "",
     `Pregunta: ${q.question}`,
     "",
@@ -146,7 +154,8 @@ function claudeUrl(q, picked) {
     `Mi respuesta: ${picked.join("; ")}`,
     `Respuesta correcta: ${q.answers.join("; ")}`,
     "",
-    "Explícame por qué mi respuesta no es correcta y por qué la respuesta correcta sí lo es. " +
+    (ok ? "Explícame por qué esta respuesta es la correcta y por qué las demás opciones no lo son. "
+        : "Explícame por qué mi respuesta no es correcta y por qué la respuesta correcta sí lo es. ") +
     "Si ayuda, incluye la intuición o un ejemplo breve.",
   ].join("\n");
   return "https://claude.ai/new?q=" + encodeURIComponent(prompt);
@@ -157,11 +166,19 @@ function show(section) {
 }
 
 // ---------- setup ----------
-function topicBoxes() { return [...document.querySelectorAll("#topics input")]; }
+// Topics are grouped by part ("Parte 1", "Parte 2"); a checkbox's value is "<part>\n<topic>".
+const PART_SEP = "\n";
+function topicBoxes() { return [...document.querySelectorAll("#topics .part-topics input")]; }
+function partBoxes() { return [...document.querySelectorAll("#topics input.part-box")]; }
 
 function pool() {
   const chosen = new Set(topicBoxes().filter(b => b.checked).map(b => b.value));
-  return questions.filter(q => q.topics.some(t => chosen.has(t)));
+  return questions.filter(q => q.topics.some(t => chosen.has(q.part + PART_SEP + t)));
+}
+
+function syncBox(box, children) {
+  box.checked = children.every(b => b.checked);
+  box.indeterminate = !box.checked && children.some(b => b.checked);
 }
 
 function updateAvailable() {
@@ -170,25 +187,44 @@ function updateAvailable() {
   $("num").max = n;
   $("num").value = n;
   $("start").disabled = n === 0;
-  const boxes = topicBoxes();
-  $("all-topics").checked = boxes.every(b => b.checked);
-  $("all-topics").indeterminate = !$("all-topics").checked && boxes.some(b => b.checked);
+  for (const pb of partBoxes()) syncBox(pb, [...pb.closest(".part").querySelectorAll(".part-topics input")]);
+  syncBox($("all-topics"), topicBoxes());
 }
 
 function buildSetup() {
-  const counts = {};
-  for (const q of questions) for (const t of q.topics) counts[t] = (counts[t] || 0) + 1;
-  $("topics").innerHTML = "";
-  for (const t of Object.keys(counts)) {
+  const parts = {};  // part -> { total, topics: { topic -> count } }
+  for (const q of questions) {
+    const p = parts[q.part] ??= { total: 0, topics: {} };
+    p.total++;
+    for (const t of q.topics) p.topics[t] = (p.topics[t] || 0) + 1;
+  }
+  const checkbox = (text, count, value, cls) => {
     const label = document.createElement("label");
     label.className = "topic";
-    label.innerHTML = `<input type="checkbox" checked> <span></span> <span class="count">${counts[t]}</span>`;
-    label.querySelector("input").value = t;
-    label.querySelector("span").textContent = t;
-    $("topics").appendChild(label);
+    label.innerHTML = `<input type="checkbox" checked> <span></span> <span class="count">${count}</span>`;
+    const input = label.querySelector("input");
+    input.value = value;
+    if (cls) input.className = cls;
+    label.querySelector("span").textContent = text;
+    return label;
+  };
+  $("topics").innerHTML = "";
+  for (const part of Object.keys(parts).sort()) {
+    const group = document.createElement("div");
+    group.className = "part";
+    group.appendChild(checkbox(part, parts[part].total, part, "part-box"));
+    const list = document.createElement("div");
+    list.className = "part-topics";
+    for (const [t, n] of Object.entries(parts[part].topics)) list.appendChild(checkbox(t, n, part + PART_SEP + t));
+    group.appendChild(list);
+    $("topics").appendChild(group);
   }
   $("all-count").textContent = questions.length;
-  $("topics").addEventListener("change", updateAvailable);
+  $("topics").addEventListener("change", e => {
+    if (e.target.classList.contains("part-box"))
+      e.target.closest(".part").querySelectorAll(".part-topics input").forEach(b => b.checked = e.target.checked);
+    updateAvailable();
+  });
   $("all-topics").addEventListener("change", e => {
     topicBoxes().forEach(b => b.checked = e.target.checked);
     updateAvailable();
@@ -214,7 +250,7 @@ function renderQuestion() {
   $("counter").textContent = `Pregunta ${index + 1} de ${quiz.length}`;
   $("live-score").textContent = `${score} correctas`;
   $("bar").style.width = `${index / quiz.length * 100}%`;
-  $("q-topic").textContent = q.topics.join(" · ");
+  $("q-topic").textContent = [q.part, ...q.topics].join(" · ");
   $("q-text").textContent = q.question + (multi ? " (varias respuestas)" : "");
   $("feedback").textContent = "";
   $("feedback").className = "feedback";
@@ -263,10 +299,8 @@ function check() {
   if (ok) score++; else wrong.push({ q, picked });
   $("feedback").textContent = ok ? "¡Correcto!" : "Incorrecto";
   $("feedback").className = "feedback " + (ok ? "ok" : "bad");
-  if (!ok) {
-    $("explain").href = claudeUrl(q, picked);
-    $("explain").classList.remove("hidden");
-  }
+  $("explain").href = claudeUrl(q, picked);
+  $("explain").classList.remove("hidden");
   $("live-score").textContent = `${score} correctas`;
   $("check").classList.add("hidden");
   $("next").classList.remove("hidden");

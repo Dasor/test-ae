@@ -12,6 +12,7 @@
     "answers": [
       "El cambio esperado en Y cuando X aumenta en una unidad."
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 1"
     ],
@@ -37,6 +38,7 @@
     "answers": [
       "Podemos tener ambos tipos de variables."
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 1"
     ],
@@ -61,6 +63,7 @@
     "answers": [
       "Verdadero"
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 1"
     ],
@@ -86,6 +89,7 @@
     "answers": [
       "Una cantidad calculada a partir de una muestra para estimar un parámetro desconocido de una población."
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 1"
     ],
@@ -111,6 +115,7 @@
     "answers": [
       "La proporción de la variabilidad de Y explicada por el modelo lineal."
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 1"
     ],
@@ -137,6 +142,7 @@
     "answers": [
       "Matriz de confusión."
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 2 y 3"
     ],
@@ -162,6 +168,7 @@
     "answers": [
       "\\(\\beta_0+\\beta1X\\)"
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 2 y 3"
     ],
@@ -189,6 +196,7 @@
     "answers": [
       "Las variables predictores siguen una distribución normal por categoría."
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 2 y 3"
     ],
@@ -212,6 +220,7 @@
     "answers": [
       "A mayor valor del odd, aumenta la probabilidad de que ocurra el evento."
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 2 y 3"
     ],
@@ -239,6 +248,7 @@
     "answers": [
       "Predecir probabilidades y clasificar datos en categorías"
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 2 y 3"
     ],
@@ -266,6 +276,7 @@
     "answers": [
       "Todas las anteriores."
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 2 y 3"
     ],
@@ -292,6 +303,7 @@
     "answers": [
       "El número y el tamaño de las particiones del conjunto de datos."
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 2 y 3"
     ],
@@ -318,6 +330,7 @@
     "answers": [
       "Para estimar los intervalos de confianza de los coeficientes de regresión."
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 2 y 3"
     ],
@@ -345,6 +358,7 @@
     "answers": [
       "Muestreando con repetición (reemplazo) del conjunto de datos original."
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 2 y 3"
     ],
@@ -372,6 +386,7 @@
     "answers": [
       "El bootstrapping siempre produce intervalos de confianza más precisos que los métodos tradicionales, independientemente del tamaño de la muestra."
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 2 y 3"
     ],
@@ -399,6 +414,7 @@
     "answers": [
       "Best subset selection."
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 4"
     ],
@@ -425,6 +441,7 @@
     "answers": [
       "Estimar el error para seleccionar entre un conjunto de modelos con diferentes números de predictores."
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 4"
     ],
@@ -450,6 +467,7 @@
     "answers": [
       "Minimizo \\(\\left( \\sum_{i=1}^n(y_i-{\\beta}_0-{\\beta}_1x_{i1}-\\ldots -{\\beta}_px_{ip})^2 + \\lambda \\sum_{j=1}^p\\beta_j^2\\right)\\)"
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 4"
     ],
@@ -475,6 +493,7 @@
     "answers": [
       "Puede eliminar completamente algunos predictores del modelo."
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 4"
     ],
@@ -503,6 +522,7 @@
     "answers": [
       "Reducir la magnitud de los coeficientes, pero no a cero."
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 4"
     ],
@@ -528,6 +548,7 @@
     "answers": [
       "LDA asume normalidad y homogeneidad de varianzas, mientras que la regresión logística no lo hace."
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 2 y 3"
     ],
@@ -554,6 +575,7 @@
     "answers": [
       "\\(\\frac{e^{\\beta_0+\\beta_1X}}{1+e^{\\beta_0+\\beta_1X}}\\)"
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 2 y 3"
     ],
@@ -579,6 +601,7 @@
     "answers": [
       "El modelo se ajusta demasiado bien a los datos de entrenamiento y no generaliza bien a nuevos datos."
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 2 y 3"
     ],
@@ -606,6 +629,7 @@
     "answers": [
       "Identificar el mejor subconjunto de predictores que minimiza el error de predicción."
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 4"
     ],
@@ -632,6 +656,7 @@
     "answers": [
       "Lasso Regression"
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 4"
     ],
@@ -657,6 +682,7 @@
     "answers": [
       "$\\beta_0+\\beta1X$"
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 2 y 3"
     ],
@@ -680,6 +706,7 @@
     "answers": [
       "Matriz de confusión."
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 2 y 3"
     ],
@@ -703,6 +730,7 @@
     "answers": [
       "Todas las anteriores."
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 2 y 3"
     ],
@@ -725,6 +753,7 @@
     "answers": [
       "Minimizo $\\left( \\sum_{i=1}^n(y_i-{\\beta}_0-{\\beta}_1x_{i1}-\\ldots -{\\beta}_px_{ip})^2 + \\lambda \\sum_{j=1}^p\\beta_j^2\\right)$"
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 4"
     ],
@@ -748,6 +777,7 @@
     "answers": [
       "\\(\\frac{\\lambda_1+\\cdots+\\lambda_k}{\\lambda_1+\\cdots+\\lambda_p}\\)"
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 5"
     ],
@@ -771,6 +801,7 @@
     "answers": [
       "Ambas son correctas."
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 5"
     ],
@@ -798,6 +829,7 @@
     "answers": [
       "Reducir el número de variables sin perder información relevante."
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 5"
     ],
@@ -826,6 +858,7 @@
     "answers": [
       "PCA busca maximizar la varianza de los datos (de los predicadores si se está realizando regresión), mientras que PLS busca maximizar la covarianza entre las variables predictoras y la variable respuesta."
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 5"
     ],
@@ -853,6 +886,7 @@
     "answers": [
       "Los vectores propios de la matriz de correlación."
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 5"
     ],
@@ -881,6 +915,7 @@
     "answers": [
       "Para aplicar PCA, es estrictamente necesario que las variables originales sigan una distribución normal."
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 5"
     ],
@@ -908,6 +943,7 @@
     "answers": [
       "Clasificar observaciones en grupos."
     ],
+    "part": "Parte 1",
     "exams": [
       "Test 2 y 3"
     ],
@@ -916,6 +952,204 @@
     ],
     "sources": [
       "Aula Virtual _ (6422) APRENDIZAJE ESTADÍSTICO [26_27] _ ExámenesX.html"
+    ]
+  },
+  {
+    "id": "df4bc6af1275",
+    "type": "multiple",
+    "question": "¿Cuál de estas afirmaciones sobre la poda de un árbol inicial \\(T_0\\) es correcta?",
+    "options": [
+      "Puede sustituir los cortes originales por otros nuevos.",
+      "Explora cualquier árbol posible con las mismas variables.",
+      "Elimina ramas de \\(T_0\\), pero no genera divisiones nuevas.",
+      "Necesita volver a crecer el árbol después de eliminar cada rama."
+    ],
+    "answers": [
+      "Elimina ramas de \\(T_0\\), pero no genera divisiones nuevas."
+    ],
+    "part": "Parte 2",
+    "exams": [],
+    "topics": [
+      "Árboles de decisión"
+    ],
+    "sources": [
+      "part2/arboles_de_decision.json"
+    ]
+  },
+  {
+    "id": "47ae62c8fca8",
+    "type": "multiple",
+    "question": "En un nodo, el 80 % de los ejemplos pertenece a una clase y el 20 % a otra. ¿Cuál es su impureza de Gini?",
+    "options": [
+      "0.16",
+      "0.20",
+      "0.32",
+      "0.64"
+    ],
+    "answers": [
+      "0.32"
+    ],
+    "part": "Parte 2",
+    "exams": [],
+    "topics": [
+      "Árboles de decisión"
+    ],
+    "sources": [
+      "part2/arboles_de_decision.json"
+    ]
+  },
+  {
+    "id": "a1e4ac52d6c3",
+    "type": "multiple",
+    "question": "En el problema XOR, todos los primeros cortes por una variable tienen ganancia cero. ¿Qué hace un algoritmo voraz que exige ganancia estrictamente positiva para dividir?",
+    "options": [
+      "Construye directamente dos niveles para encontrar la interacción.",
+      "Se detiene en la raíz, aunque dos divisiones sucesivas permitirían clasificar correctamente.",
+      "Elige necesariamente la variable con mayor número de valores.",
+      "Sustituye automáticamente Gini por entropía y continúa."
+    ],
+    "answers": [
+      "Se detiene en la raíz, aunque dos divisiones sucesivas permitirían clasificar correctamente."
+    ],
+    "part": "Parte 2",
+    "exams": [],
+    "topics": [
+      "Árboles de decisión"
+    ],
+    "sources": [
+      "part2/arboles_de_decision.json"
+    ]
+  },
+  {
+    "id": "3e5f9f263ebf",
+    "type": "multiple",
+    "question": "En la poda coste-complejidad, se minimiza \\(R(T) + \\alpha\\,|L(T)|\\). ¿Qué efecto tiene aumentar \\(\\alpha\\)?",
+    "options": [
+      "Reduce la penalización asociada a cada hoja.",
+      "Obliga a aumentar la profundidad del árbol.",
+      "Permite recuperar cortes descartados durante el crecimiento.",
+      "Da más peso a la penalización por número de hojas."
+    ],
+    "answers": [
+      "Da más peso a la penalización por número de hojas."
+    ],
+    "part": "Parte 2",
+    "exams": [],
+    "topics": [
+      "Árboles de decisión"
+    ],
+    "sources": [
+      "part2/arboles_de_decision.json"
+    ]
+  },
+  {
+    "id": "b6f156002708",
+    "type": "multiple",
+    "question": "En clasificación KNN con voto uniforme y \\(k = 3\\), los vecinos más próximos tienen etiquetas \\((0, 1, 1)\\). ¿Qué clase se predice?",
+    "options": [
+      "La clase 0, porque corresponde al vecino más próximo.",
+      "La clase 1, porque recibe más votos.",
+      "La clase que sea mayoritaria en todo el entrenamiento.",
+      "No se puede decidir sin conocer las distancias exactas."
+    ],
+    "answers": [
+      "La clase 1, porque recibe más votos."
+    ],
+    "part": "Parte 2",
+    "exams": [],
+    "topics": [
+      "K vecinos más próximos"
+    ],
+    "sources": [
+      "part2/k_vecinos.json"
+    ]
+  },
+  {
+    "id": "2394f745eb29",
+    "type": "multiple",
+    "question": "Queremos estandarizar las variables y seleccionar \\(k\\) mediante validación cruzada. ¿Cómo debemos ajustar el escalador?",
+    "options": [
+      "Con todo el dataset, antes de separar entrenamiento y test.",
+      "Con todo desarrollo, antes de construir los folds.",
+      "Con el entrenamiento de cada fold, dentro de una pipeline.",
+      "Independientemente con los datos de cada consulta de test."
+    ],
+    "answers": [
+      "Con el entrenamiento de cada fold, dentro de una pipeline."
+    ],
+    "part": "Parte 2",
+    "exams": [],
+    "topics": [
+      "K vecinos más próximos"
+    ],
+    "sources": [
+      "part2/k_vecinos.json"
+    ]
+  },
+  {
+    "id": "f6c783854e87",
+    "type": "multiple",
+    "question": "Manteniendo los datos y la distancia, ¿qué suele ocurrir al aumentar \\(k\\)?",
+    "options": [
+      "Disminuye la varianza y puede aumentar el sesgo.",
+      "Aumenta la varianza y disminuye siempre el sesgo.",
+      "Disminuyen necesariamente el sesgo y la varianza.",
+      "La flexibilidad aumenta y la frontera se vuelve más irregular."
+    ],
+    "answers": [
+      "Disminuye la varianza y puede aumentar el sesgo."
+    ],
+    "part": "Parte 2",
+    "exams": [],
+    "topics": [
+      "K vecinos más próximos"
+    ],
+    "sources": [
+      "part2/k_vecinos.json"
+    ]
+  },
+  {
+    "id": "69fdf4dd30c3",
+    "type": "multiple",
+    "question": "Un clasificador KNN usa voto uniforme y \\(k = n\\), siendo \\(n\\) el número de ejemplos de entrenamiento. Si existe una única clase mayoritaria, ¿qué predice?",
+    "options": [
+      "La clase del ejemplo más próximo a cada consulta.",
+      "Una clase distinta según la distancia de la consulta.",
+      "La clase minoritaria del conjunto de entrenamiento.",
+      "La clase mayoritaria del entrenamiento para cualquier consulta."
+    ],
+    "answers": [
+      "La clase mayoritaria del entrenamiento para cualquier consulta."
+    ],
+    "part": "Parte 2",
+    "exams": [],
+    "topics": [
+      "K vecinos más próximos"
+    ],
+    "sources": [
+      "part2/k_vecinos.json"
+    ]
+  },
+  {
+    "id": "7534dbf7c418",
+    "type": "multiple",
+    "question": "En regresión KNN con pesos uniformes, las respuestas de los tres vecinos seleccionados son \\((1, 4, 7)\\). ¿Cuál es la predicción?",
+    "options": [
+      "3.",
+      "5.",
+      "7.",
+      "4."
+    ],
+    "answers": [
+      "4."
+    ],
+    "part": "Parte 2",
+    "exams": [],
+    "topics": [
+      "K vecinos más próximos"
+    ],
+    "sources": [
+      "part2/k_vecinos.json"
     ]
   }
 ]

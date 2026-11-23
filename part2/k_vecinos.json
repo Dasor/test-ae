@@ -1,0 +1,50 @@
+{
+  "topic": "K vecinos más próximos",
+  "questions": [
+    {
+      "question": "En clasificación KNN con voto uniforme y \\(k = 3\\), los vecinos más próximos tienen etiquetas \\((0, 1, 1)\\). ¿Qué clase se predice?",
+      "options": [
+        "La clase 0, porque corresponde al vecino más próximo.",
+        "La clase 1, porque recibe más votos.",
+        "La clase que sea mayoritaria en todo el entrenamiento.",
+        "No se puede decidir sin conocer las distancias exactas."
+      ],
+      "answers": ["La clase 1, porque recibe más votos."]
+    },
+    {
+      "question": "En regresión KNN con pesos uniformes, las respuestas de los tres vecinos seleccionados son \\((1, 4, 7)\\). ¿Cuál es la predicción?",
+      "options": ["3.", "5.", "7.", "4."],
+      "answers": ["4."]
+    },
+    {
+      "question": "Queremos estandarizar las variables y seleccionar \\(k\\) mediante validación cruzada. ¿Cómo debemos ajustar el escalador?",
+      "options": [
+        "Con todo el dataset, antes de separar entrenamiento y test.",
+        "Con todo desarrollo, antes de construir los folds.",
+        "Con el entrenamiento de cada fold, dentro de una pipeline.",
+        "Independientemente con los datos de cada consulta de test."
+      ],
+      "answers": ["Con el entrenamiento de cada fold, dentro de una pipeline."]
+    },
+    {
+      "question": "Manteniendo los datos y la distancia, ¿qué suele ocurrir al aumentar \\(k\\)?",
+      "options": [
+        "Disminuye la varianza y puede aumentar el sesgo.",
+        "Aumenta la varianza y disminuye siempre el sesgo.",
+        "Disminuyen necesariamente el sesgo y la varianza.",
+        "La flexibilidad aumenta y la frontera se vuelve más irregular."
+      ],
+      "answers": ["Disminuye la varianza y puede aumentar el sesgo."]
+    },
+    {
+      "question": "Un clasificador KNN usa voto uniforme y \\(k = n\\), siendo \\(n\\) el número de ejemplos de entrenamiento. Si existe una única clase mayoritaria, ¿qué predice?",
+      "options": [
+        "La clase del ejemplo más próximo a cada consulta.",
+        "Una clase distinta según la distancia de la consulta.",
+        "La clase minoritaria del conjunto de entrenamiento.",
+        "La clase mayoritaria del entrenamiento para cualquier consulta."
+      ],
+      "answers": ["La clase mayoritaria del entrenamiento para cualquier consulta."]
+    }
+  ]
+}

@@ -6,6 +6,10 @@ Usage: python scrape.py [html files or dirs...]   (default: exams/*.html)
 Re-running is safe: questions already in questions.json are kept, new ones are
 added, and duplicates (same text + same options, in any order) are merged.
 
+Questions scraped from HTML belong to "Parte 1". Hand-cleaned questions in
+part2/*.json ({"topic": ..., "questions": [{question, options, answers}]}) are
+merged in as "Parte 2".
+
 Each question's topic is the name of the exam part it appears in. topics.json
 (optional) renames topics. Keys can be a part name ("test 1"), an exam title
 ("Test 5") or both ("Test 5 / Ridge, Lasso, Selection"); the most specific wins.
@@ -22,6 +26,7 @@ from bs4 import BeautifulSoup, NavigableString
 ROOT = Path(__file__).parent
 OUT = ROOT / "docs" / "questions.json"
 TOPICS_FILE = ROOT / "topics.json"
+PART2_DIR = ROOT / "part2"
 TOPIC_NAMES = json.loads(TOPICS_FILE.read_text(encoding="utf-8")) if TOPICS_FILE.exists() else {}
 
 
@@ -117,9 +122,30 @@ def scrape(path):
                 for badge in header.select(".badge"):
                     badge.decompose()
                 topic = re.sub(r"^Parte \d+ de \d+\s*-\s*", "", clean(header.get_text())) or exam
+            q["part"] = "Parte 1"
             q["exams"] = [exam]
             q["topics"] = [topic_name(exam, topic)]
             yield q
+
+
+def load_clean(path):
+    """Questions from a hand-cleaned part2/*.json file."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    for item in data["questions"]:
+        options, answers = item["options"], item["answers"]
+        missing = [a for a in answers if a not in options]
+        if missing:
+            sys.exit(f"{path.name}: answer not among options: {missing}")
+        yield {
+            "id": question_id(item["question"], options),
+            "type": "truefalse" if sorted(options) == ["Falso", "Verdadero"] else "multiple",
+            "question": item["question"],
+            "options": options,
+            "answers": answers,
+            "part": "Parte 2",
+            "exams": [],
+            "topics": [data["topic"]],
+        }
 
 
 def topic_name(exam, part):
@@ -142,24 +168,37 @@ def main(args):
     before = len(db)
     seen = set()  # questions found in this run get their sources/exams/topics rebuilt from scratch
 
+    def merge(q, source):
+        existing = db.get(q["id"])
+        if existing is None or q["id"] not in seen:
+            q["sources"] = [source]
+            db[q["id"]] = q
+            seen.add(q["id"])
+            return existing is None
+        if existing["answers"] != q["answers"]:
+            print(f"  ! answer mismatch for {q['id']}: {existing['answers']} vs {q['answers']}",
+                  file=sys.stderr)
+        for field, values in (("sources", [source]), ("exams", q["exams"]), ("topics", q["topics"])):
+            existing.setdefault(field, [])
+            existing[field] += [v for v in values if v not in existing[field]]
+        return False
+
     for path in paths:
         found = new = 0
         for q in scrape(path):
             found += 1
-            existing = db.get(q["id"])
-            if existing is None or q["id"] not in seen:
-                new += existing is None
-                q["sources"] = [path.name]
-                db[q["id"]] = q
-                seen.add(q["id"])
-            else:
-                if existing["answers"] != q["answers"]:
-                    print(f"  ! answer mismatch for {q['id']}: {existing['answers']} vs {q['answers']}",
-                          file=sys.stderr)
-                for field, values in (("sources", [path.name]), ("exams", q["exams"]), ("topics", q["topics"])):
-                    existing.setdefault(field, [])
-                    existing[field] += [v for v in values if v not in existing[field]]
+            new += merge(q, path.name)
         print(f"{path.name}: {found} questions, {new} new")
+
+    for path in sorted(PART2_DIR.glob("*.json")):
+        found = new = 0
+        for q in load_clean(path):
+            found += 1
+            new += merge(q, f"part2/{path.name}")
+        print(f"part2/{path.name}: {found} questions, {new} new")
+
+    for q in db.values():
+        q.setdefault("part", "Parte 1")
 
     OUT.write_text(json.dumps(list(db.values()), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{OUT.name}: {len(db)} unique questions ({len(db) - before} added)")

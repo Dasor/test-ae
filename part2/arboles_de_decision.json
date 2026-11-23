@@ -1,0 +1,40 @@
+{
+  "topic": "Árboles de decisión",
+  "questions": [
+    {
+      "question": "¿Cuál de estas afirmaciones sobre la poda de un árbol inicial \\(T_0\\) es correcta?",
+      "options": [
+        "Puede sustituir los cortes originales por otros nuevos.",
+        "Explora cualquier árbol posible con las mismas variables.",
+        "Elimina ramas de \\(T_0\\), pero no genera divisiones nuevas.",
+        "Necesita volver a crecer el árbol después de eliminar cada rama."
+      ],
+      "answers": ["Elimina ramas de \\(T_0\\), pero no genera divisiones nuevas."]
+    },
+    {
+      "question": "En un nodo, el 80 % de los ejemplos pertenece a una clase y el 20 % a otra. ¿Cuál es su impureza de Gini?",
+      "options": ["0.16", "0.20", "0.32", "0.64"],
+      "answers": ["0.32"]
+    },
+    {
+      "question": "En el problema XOR, todos los primeros cortes por una variable tienen ganancia cero. ¿Qué hace un algoritmo voraz que exige ganancia estrictamente positiva para dividir?",
+      "options": [
+        "Construye directamente dos niveles para encontrar la interacción.",
+        "Se detiene en la raíz, aunque dos divisiones sucesivas permitirían clasificar correctamente.",
+        "Elige necesariamente la variable con mayor número de valores.",
+        "Sustituye automáticamente Gini por entropía y continúa."
+      ],
+      "answers": ["Se detiene en la raíz, aunque dos divisiones sucesivas permitirían clasificar correctamente."]
+    },
+    {
+      "question": "En la poda coste-complejidad, se minimiza \\(R(T) + \\alpha\\,|L(T)|\\). ¿Qué efecto tiene aumentar \\(\\alpha\\)?",
+      "options": [
+        "Reduce la penalización asociada a cada hoja.",
+        "Obliga a aumentar la profundidad del árbol.",
+        "Permite recuperar cortes descartados durante el crecimiento.",
+        "Da más peso a la penalización por número de hojas."
+      ],
+      "answers": ["Da más peso a la penalización por número de hojas."]
+    }
+  ]
+}

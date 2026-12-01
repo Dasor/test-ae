@@ -1151,5 +1151,115 @@
     "sources": [
       "part2/k_vecinos.json"
     ]
+  },
+  {
+    "id": "fab89a8e1e79",
+    "type": "multiple",
+    "question": "Si dos clases pueden separarse mediante varias rectas, ¿cuál busca una SVM de margen máximo?",
+    "options": [
+      "La que pasa por más puntos de entrenamiento.",
+      "La que deja mayor distancia a los puntos más cercanos de ambas clases.",
+      "La que pasa por el origen de coordenadas.",
+      "La que tiene mayor pendiente."
+    ],
+    "answers": [
+      "La que deja mayor distancia a los puntos más cercanos de ambas clases."
+    ],
+    "part": "Parte 2",
+    "exams": [],
+    "topics": [
+      "Máquinas de vectores soporte (SVM)"
+    ],
+    "sources": [
+      "part2/svm.json"
+    ]
+  },
+  {
+    "id": "6d4f65cd3cb0",
+    "type": "multiple",
+    "question": "En una SVM de margen duro, ¿qué puntos son los vectores soporte?",
+    "options": [
+      "Los puntos más alejados de la frontera.",
+      "Todos los puntos de la clase mayoritaria.",
+      "Los puntos situados sobre los bordes del margen.",
+      "Los puntos clasificados incorrectamente."
+    ],
+    "answers": [
+      "Los puntos situados sobre los bordes del margen."
+    ],
+    "part": "Parte 2",
+    "exams": [],
+    "topics": [
+      "Máquinas de vectores soporte (SVM)"
+    ],
+    "sources": [
+      "part2/svm.json"
+    ]
+  },
+  {
+    "id": "de7537e9fbe7",
+    "type": "multiple",
+    "question": "¿Por qué se utiliza una SVM de margen blando?",
+    "options": [
+      "Para permitir algunas violaciones del margen cuando los datos no se separan perfectamente.",
+      "Para eliminar los ejemplos difíciles del entrenamiento.",
+      "Para garantizar que nunca haya errores de clasificación.",
+      "Para evitar tener que entrenar el modelo."
+    ],
+    "answers": [
+      "Para permitir algunas violaciones del margen cuando los datos no se separan perfectamente."
+    ],
+    "part": "Parte 2",
+    "exams": [],
+    "topics": [
+      "Máquinas de vectores soporte (SVM)"
+    ],
+    "sources": [
+      "part2/svm.json"
+    ]
+  },
+  {
+    "id": "16d9b8b043a0",
+    "type": "multiple",
+    "question": "¿Qué permite el uso de un kernel no lineal, como el RBF?",
+    "options": [
+      "Convertir automáticamente las puntuaciones en probabilidades.",
+      "Prescindir de los datos de entrenamiento.",
+      "Garantizar una clasificación perfecta en datos nuevos.",
+      "Obtener fronteras de decisión no lineales en el espacio original."
+    ],
+    "answers": [
+      "Obtener fronteras de decisión no lineales en el espacio original."
+    ],
+    "part": "Parte 2",
+    "exams": [],
+    "topics": [
+      "Máquinas de vectores soporte (SVM)"
+    ],
+    "sources": [
+      "part2/svm.json"
+    ]
+  },
+  {
+    "id": "108193a26ce9",
+    "type": "multiple",
+    "question": "¿Por qué suele ser conveniente escalar las variables antes de entrenar una SVM?",
+    "options": [
+      "Porque todas las variables deben representar la misma magnitud física.",
+      "Porque sus unidades y escalas influyen en las distancias y en el modelo aprendido.",
+      "Porque el escalado elimina los ejemplos mal etiquetados.",
+      "Porque así deja de ser necesario evaluar el modelo."
+    ],
+    "answers": [
+      "Porque sus unidades y escalas influyen en las distancias y en el modelo aprendido."
+    ],
+    "part": "Parte 2",
+    "exams": [],
+    "topics": [
+      "Máquinas de vectores soporte (SVM)"
+    ],
+    "sources": [
+      "part2/svm.json"
+    ]
   }
 ]
